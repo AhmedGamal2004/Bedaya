@@ -1,0 +1,1178 @@
+/*  */
+
+  /* @keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0px); }
+  } */
+
+  .btn-get-started {
+    background: #fff;
+    color: #1871b6;
+    padding: 12px 35px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 16px;
+    transition: all 0.3s;
+    border: 2px solid #fff;
+  }
+
+  .btn-get-started:hover {
+    background: transparent;
+    color: #fff;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  .btn-watch-video {
+    display: flex;
+    align-items: center;
+    margin-right: 25px;
+    color: #fff;
+    font-weight: 600;
+    font-size: 16px;
+    transition: 0.3s;
+  }
+
+  .btn-watch-video i {
+    font-size: 32px;
+    margin-left: 10px;
+    transition: 0.3s;
+  }
+
+  .btn-watch-video:hover {
+    color: #F47920;
+  }
+
+  .btn-watch-video:hover i {
+    transform: scale(1.1);
+  }
+
+  @media (max-width: 992px) {
+    #hero {
+      height: auto;
+      padding: 120px 0 60px 0;
+    }
+
+    #hero h1 {
+      font-size: 36px;
+        animation: fadeInDown 1s ease both;
+    }
+
+    #hero h2 {
+      font-size: 20px;
+        animation: fadeInDown 1s ease 0.3s both;
+    }
+
+    @keyframes fadeInDown {
+        from {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+  }
+
+  @media (max-width: 768px) {
+    #hero {
+      text-align: center;
+    }
+
+    #hero .d-flex {
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    #hero h1 {
+      font-size: 28px;
+    }
+
+    #hero h2 {
+      font-size: 18px;
+    }
+  }
+
+
+/* =======================================================
+   تنسيق وضبط الهيدر والـ Navbar ليكون واسع ومتناسق ومريح
+======================================================= */
+#header {
+    min-height: 72px !important;
+    padding: 6px 0 !important;
+    background: #ffffff !important;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.06) !important;
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 1030;
+}
+
+#header .container, #header .container-fluid {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    max-width: 98% !important;
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+}
+
+/* الشعار واللوجو */
+.header-brand-wrapper {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    flex-shrink: 0 !important;
+    text-decoration: none !important;
+}
+
+.logos img {
+    height: 48px !important;
+    max-height: 48px !important;
+    width: auto !important;
+    object-fit: contain;
+}
+
+.logo {
+    margin: 0 !important;
+    padding: 0 10px 0 0 !important;
+    border-right: 3px solid #1871b6 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+}
+
+.logo a {
+    text-decoration: none !important;
+}
+
+.logo .brand-main {
+    display: block !important;
+    font-size: 17px !important;
+    font-weight: 800 !important;
+    color: #1871b6 !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+}
+
+.logo .brand-sub {
+    display: block !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    color: #555555 !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+}
+
+/* القائمة العلوية Navbar للشاشات الكبيرة */
+@media (min-width: 992px) {
+    #navbar {
+        display: flex !important;
+        align-items: center !important;
+    }
+
+    #navbar ul {
+        display: flex !important;
+        align-items: center !important;
+        list-style: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        gap: 6px !important;
+        flex-wrap: nowrap !important;
+    }
+}
+
+#navbar li {
+    position: relative !important;
+    white-space: nowrap !important;
+}
+
+#navbar a, #navbar a:focus {
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    color: #333333 !important;
+    padding: 6px 9px !important;
+    border-radius: 6px !important;
+    transition: all 0.2s ease-in-out !important;
+    text-decoration: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    white-space: nowrap !important;
+}
+
+#navbar a:hover, #navbar a.active {
+    color: #1871b6 !important;
+    background-color: #f0f7fc !important;
+}
+
+/* الرابط المميز للمشكلات والحلول */
+#navbar a.highlight-problems {
+    color: #d97706 !important;
+    background-color: #fffbeb !important;
+    border: 1px solid #fef3c7 !important;
+    font-weight: 700 !important;
+}
+#navbar a.highlight-problems:hover {
+    background-color: #fef3c7 !important;
+    color: #b45309 !important;
+}
+
+/* أزرار لوحة الطالب وتسجيل الدخول */
+.btn-student-demo {
+    background: linear-gradient(135deg, #1871b6 0%, #0d548a 100%) !important;
+    color: #ffffff !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    padding: 6px 14px !important;
+    border-radius: 50px !important;
+    box-shadow: 0 2px 6px rgba(24, 113, 182, 0.25) !important;
+    border: none !important;
+    white-space: nowrap !important;
+}
+.btn-student-demo:hover {
+    background: linear-gradient(135deg, #0d548a 0%, #093c63 100%) !important;
+    color: #ffffff !important;
+    transform: translateY(-1px) !important;
+}
+
+.btn-header-login {
+    background: #ffffff !important;
+    color: #1871b6 !important;
+    border: 1.5px solid #1871b6 !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    padding: 5px 14px !important;
+    border-radius: 50px !important;
+    white-space: nowrap !important;
+    transition: all 0.2s ease !important;
+}
+.btn-header-login:hover {
+    background: #1871b6 !important;
+    color: #ffffff !important;
+}
+
+
+/* =======================================================
+   إصلاح محتوى الصفحة الرئيسية بالكامل (Hero & Sections)
+   وظهور جميع العناصر دون إخفاء من مكتبة AOS
+======================================================= */
+#hero {
+    position: relative !important;
+    min-height: 82vh !important;
+    display: flex !important;
+    align-items: center !important;
+    background: url("../img/slider-bg.jpg") center center / cover no-repeat !important;
+}
+
+#hero:before {
+    content: "" !important;
+    background: linear-gradient(180deg, rgba(10, 37, 64, 0.75) 0%, rgba(10, 37, 64, 0.6) 100%) !important;
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 1 !important;
+    pointer-events: none !important;
+}
+
+#hero .container {
+    position: relative !important;
+    z-index: 5 !important;
+    padding-top: 40px !important;
+}
+
+#hero h1 {
+    color: #ffffff !important;
+    font-size: 42px !important;
+    font-weight: 800 !important;
+    line-height: 1.35 !important;
+    margin-bottom: 18px !important;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5) !important;
+    opacity: 1 !important;
+    transform: none !important;
+    visibility: visible !important;
+}
+
+#hero h2 {
+    color: #f1f5f9 !important;
+    font-size: 22px !important;
+    font-weight: 500 !important;
+    line-height: 1.6 !important;
+    margin-bottom: 30px !important;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5) !important;
+    opacity: 1 !important;
+    transform: none !important;
+    visibility: visible !important;
+}
+
+#hero .btn-get-started {
+    background: #1871b6 !important;
+    color: #ffffff !important;
+    border: 2px solid #1871b6 !important;
+    font-weight: 700 !important;
+    font-size: 16px !important;
+    padding: 12px 32px !important;
+    border-radius: 50px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    box-shadow: 0 4px 15px rgba(24, 113, 182, 0.4) !important;
+    text-decoration: none !important;
+    transition: all 0.3s ease !important;
+}
+
+#hero .btn-get-started:hover {
+    background: #0d548a !important;
+    border-color: #0d548a !important;
+    color: #ffffff !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 20px rgba(24, 113, 182, 0.5) !important;
+}
+
+#hero .btn-video-outline {
+    background: rgba(255, 255, 255, 0.15) !important;
+    backdrop-filter: blur(5px) !important;
+    color: #ffffff !important;
+    border: 2px solid rgba(255, 255, 255, 0.8) !important;
+    font-weight: 700 !important;
+    font-size: 16px !important;
+    padding: 12px 28px !important;
+    border-radius: 50px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    text-decoration: none !important;
+    transition: all 0.3s ease !important;
+}
+
+#hero .btn-video-outline:hover {
+    background: #ffffff !important;
+    color: #1871b6 !important;
+    border-color: #ffffff !important;
+    transform: translateY(-2px) !important;
+}
+
+/* ضمان ظهور كافة العناصر التي تحتوي على data-aos فوراً دون أن تختفي */
+[data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+    visibility: visible !important;
+}
+
+/* تنسيق بطاقات معلومات المشروع */
+.project-info-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.project-title {
+    color: #1871b6;
+    font-weight: 800;
+    font-size: 24px;
+}
+
+.project-code-text {
+    font-size: 18px;
+    color: #64748b;
+    margin: 0;
+}
+
+.project-code-text span {
+    color: #d97706;
+    font-weight: 800;
+}
+
+.funding-logos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.funding-logo img {
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease;
+}
+
+.funding-logo img:hover {
+    transform: scale(1.05);
+}
+
+/* ==========================================================
+   🤖 تنسيقات الشات بوت الذكي لمنصة بداية (Chatbot Widget)
+   تصميم عصري، مريح للعين، فائق الأناقة وسلس التفاعل
+========================================================== */
+
+#bedayaChatbotWidget {
+    position: fixed;
+    bottom: 24px;
+    left: 24px;
+    z-index: 1060;
+    font-family: 'Tajawal', sans-serif;
+    direction: rtl;
+}
+
+/* زر فتح الشات بوت العائم */
+#chatbotTriggerBtn {
+    background: linear-gradient(135deg, #1871b6 0%, #0d548a 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 50px;
+    padding: 12px 24px;
+    font-size: 15px;
+    font-weight: 700;
+    box-shadow: 0 8px 25px rgba(24, 113, 182, 0.4);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    outline: none !important;
+}
+
+#chatbotTriggerBtn:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 12px 30px rgba(24, 113, 182, 0.55);
+}
+
+.chatbot-btn-icon {
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+}
+
+.chatbot-pulse-ring {
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    right: -4px;
+    bottom: -4px;
+    border-radius: 50px;
+    border: 2px solid #1871b6;
+    animation: chatbotPulse 2s infinite;
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+@keyframes chatbotPulse {
+    0% { transform: scale(0.95); opacity: 0.8; }
+    50% { transform: scale(1.08); opacity: 0; }
+    100% { transform: scale(0.95); opacity: 0; }
+}
+
+.chatbot-notification-dot {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 10px;
+    height: 10px;
+    background-color: #10b981;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+}
+
+/* نافذة الشات بوت العائمة */
+#chatbotWindow {
+    width: 390px;
+    max-width: calc(100vw - 36px);
+    height: 560px;
+    max-height: calc(100vh - 100px);
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.22);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: absolute;
+    bottom: 65px;
+    left: 0;
+    transition: all 0.3s ease;
+    animation: chatbotSlideUp 0.3s ease-out;
+}
+
+@keyframes chatbotSlideUp {
+    from { opacity: 0; transform: translateY(20px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* رأس الشات بوت */
+.chatbot-header {
+    background: linear-gradient(135deg, #1871b6 0%, #0d548a 100%);
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #ffffff;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.chatbot-avatar {
+    width: 38px;
+    height: 38px;
+    background: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    position: relative;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.chatbot-online-indicator {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 10px;
+    height: 10px;
+    background: #10b981;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+}
+
+.btn-chatbot-header-action {
+    color: rgba(255, 255, 255, 0.85);
+    background: rgba(255, 255, 255, 0.15);
+    border: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    transition: all 0.2s ease;
+}
+
+.btn-chatbot-header-action:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.28);
+    transform: scale(1.05);
+}
+
+/* منطقة المحادثة */
+.chatbot-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    background-color: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    scroll-behavior: smooth;
+}
+
+.chatbot-messages::-webkit-scrollbar {
+    width: 5px;
+}
+.chatbot-messages::-webkit-scrollbar-thumb {
+    background-color: #cbd5e1;
+    border-radius: 10px;
+}
+
+/* فقاعات الرسائل */
+.chatbot-msg-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    max-width: 90%;
+    animation: fadeInMsg 0.25s ease-out;
+}
+
+@keyframes fadeInMsg {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.chatbot-msg-row.bot {
+    align-self: flex-start;
+}
+
+.chatbot-msg-row.user {
+    align-self: flex-end;
+    flex-direction: row-reverse;
+}
+
+.chatbot-msg-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    flex-shrink: 0;
+}
+
+.chatbot-msg-row.bot .chatbot-msg-avatar {
+    background: #e0f2fe;
+    color: #1871b6;
+}
+
+.chatbot-msg-row.user .chatbot-msg-avatar {
+    background: #1871b6;
+    color: #ffffff;
+}
+
+.chatbot-msg-bubble {
+    padding: 12px 16px;
+    border-radius: 16px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    word-break: break-word;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.chatbot-msg-row.bot .chatbot-msg-bubble {
+    background: #ffffff;
+    color: #1e293b;
+    border: 1px solid #e2e8f0;
+    border-top-right-radius: 4px;
+}
+
+.chatbot-msg-row.user .chatbot-msg-bubble {
+    background: linear-gradient(135deg, #1871b6 0%, #155e96 100%);
+    color: #ffffff;
+    border-top-left-radius: 4px;
+}
+
+.chatbot-msg-time {
+    font-size: 10.5px;
+    color: #94a3b8;
+    margin-top: 4px;
+    display: block;
+    text-align: left;
+}
+
+.chatbot-msg-row.user .chatbot-msg-time {
+    color: rgba(255, 255, 255, 0.7);
+    text-align: right;
+}
+
+/* مؤشر الكتابة (Typing Indicator) */
+.chatbot-typing {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 10px 14px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    width: fit-content;
+}
+
+.chatbot-typing-dot {
+    width: 7px;
+    height: 7px;
+    background-color: #94a3b8;
+    border-radius: 50%;
+    animation: typingBounce 1.4s infinite ease-in-out both;
+}
+
+.chatbot-typing-dot:nth-child(1) { animation-delay: -0.32s; }
+.chatbot-typing-dot:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes typingBounce {
+    0%, 80%, 100% { transform: scale(0); }
+    40% { transform: scale(1); }
+}
+
+/* شريط الأسئلة والكبسولات السريعة */
+.chatbot-suggestions-wrapper {
+    background: #ffffff;
+    border-top: 1px solid #e2e8f0;
+    padding: 10px 14px 6px 14px;
+}
+
+.chatbot-suggestions-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #64748b;
+    margin-bottom: 6px;
+}
+
+.chatbot-suggestions-chips {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    scroll-behavior: smooth;
+}
+
+.chatbot-suggestions-chips::-webkit-scrollbar {
+    height: 3px;
+}
+.chatbot-suggestions-chips::-webkit-scrollbar-thumb {
+    background-color: #cbd5e1;
+    border-radius: 10px;
+}
+
+.chatbot-chip-btn {
+    background: #f1f5f9;
+    color: #1e293b;
+    border: 1px solid #e2e8f0;
+    padding: 4px 11px;
+    border-radius: 50px;
+    font-size: 11.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.chatbot-chip-btn:hover {
+    background: #1871b6;
+    color: #ffffff;
+    border-color: #1871b6;
+    transform: translateY(-1px);
+}
+
+/* حقل الإدخال وزر الإرسال */
+.chatbot-input-bar {
+    padding: 10px 14px 14px 14px;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-top: 1px solid #f1f5f9;
+}
+
+.chatbot-input-bar input {
+    flex: 1;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 50px;
+    padding: 9px 16px;
+    font-size: 13.5px;
+    outline: none;
+    transition: all 0.2s ease;
+    font-family: inherit;
+}
+
+.chatbot-input-bar input:focus {
+    border-color: #1871b6;
+    box-shadow: 0 0 0 3px rgba(24, 113, 182, 0.15);
+}
+
+.chatbot-input-bar button {
+    background: linear-gradient(135deg, #1871b6 0%, #0d548a 100%);
+    color: #ffffff;
+    border: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 8px rgba(24, 113, 182, 0.3);
+}
+
+.chatbot-input-bar button:hover {
+    background: linear-gradient(135deg, #0d548a 0%, #08385d 100%);
+    transform: scale(1.05);
+}
+
+/* استجابة الشاشات الصغيرة */
+@media (max-width: 576px) {
+    #bedayaChatbotWidget {
+        bottom: 16px;
+        left: 16px;
+    }
+    #chatbotWindow {
+        width: calc(100vw - 32px);
+        height: calc(100vh - 90px);
+        bottom: 60px;
+    }
+}
+
+
+/* ==========================================================
+   تحسين وضوح وسهولة الضغط على شريط تمرير الكبسولات السريعة
+========================================================== */
+.chatbot-suggestions-chips {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    scroll-behavior: smooth;
+    scrollbar-width: auto !important;
+    scrollbar-color: #1871b6 #e2e8f0 !important;
+}
+
+.chatbot-suggestions-chips::-webkit-scrollbar {
+    height: 9px !important;
+    display: block !important;
+}
+
+.chatbot-suggestions-chips::-webkit-scrollbar-track {
+    background: #e2e8f0 !important;
+    border-radius: 10px !important;
+    margin: 0 4px;
+}
+
+.chatbot-suggestions-chips::-webkit-scrollbar-thumb {
+    background: linear-gradient(90deg, #1871b6, #0d548a) !important;
+    border-radius: 10px !important;
+    border: 1.5px solid #ffffff !important;
+    cursor: pointer !important;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2) !important;
+}
+
+.chatbot-suggestions-chips::-webkit-scrollbar-thumb:hover {
+    background: #0d548a !important;
+}
+
+/* أزرار أسهم التنقل السريع بين الأسئلة */
+.btn-chatbot-scroll {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    color: #475569;
+    font-size: 11px;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.btn-chatbot-scroll:hover {
+    background: #1871b6;
+    color: #ffffff;
+    border-color: #1871b6;
+    transform: scale(1.1);
+}
+
+
+/* ==========================================================
+   قائمة التنقل الجانبية للوحة الطالب (لوحة التحكم، الاستبيانات، الرسائل...)
+========================================================== */
+.trainee-sidebar-nav {
+    border-radius: 0 0 12px 12px;
+}
+
+.trainee-sidebar-nav .list-group-item {
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+    border: none !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+    transition: all 0.2s ease-in-out;
+    cursor: pointer;
+    text-decoration: none !important;
+    background: transparent;
+}
+
+.trainee-sidebar-nav .list-group-item:hover {
+    background-color: #f0f7fc !important;
+    color: #1871b6 !important;
+    padding-right: 20px !important;
+}
+
+.trainee-sidebar-nav .list-group-item.active {
+    background-color: #1871b6 !important;
+    border-color: #1871b6 !important;
+    color: #ffffff !important;
+    font-weight: 700;
+}
+
+.trainee-sidebar-nav .list-group-item.active i {
+    color: #ffffff !important;
+}
+
+.trainee-sidebar-nav .list-group-item.active .badge {
+    background-color: #ffffff !important;
+    color: #1871b6 !important;
+}
+
+.trainee-sidebar-nav .list-group-item.active .text-muted {
+    color: rgba(255, 255, 255, 0.8) !important;
+}
+
+
+/* ==========================================================================
+   📱 تحسينات التجاوب الشاملة للهواتف الذكية (Full Mobile Responsiveness)
+   متوافقة مع أجهزة iPhone و Android وشاشات التابلت
+========================================================================== */
+
+/* منع أي إزاحة أفقية للصفحة في الهواتف */
+html, body {
+    overflow-x: hidden !important;
+    max-width: 100vw !important;
+    width: 100% !important;
+    -webkit-text-size-adjust: 100%;
+}
+
+/* شاشات الهواتف والتابلت (أقل من 992px) */
+@media (max-width: 991.98px) {
+    /* ضبط الهيدر في الموبايل */
+    #header {
+        min-height: 60px !important;
+        padding: 6px 12px !important;
+    }
+
+    #header .container, #header .container-fluid {
+        padding-left: 8px !important;
+        padding-right: 8px !important;
+        max-width: 100% !important;
+    }
+
+    .logos img {
+        height: 38px !important;
+        max-height: 38px !important;
+    }
+
+    .logo {
+        padding-right: 8px !important;
+    }
+
+    .logo .brand-main {
+        font-size: 14px !important;
+    }
+
+    .logo .brand-sub {
+        font-size: 9.5px !important;
+    }
+
+    /* أيقونة فتح قائمة الهاتف (البرجر منيو) */
+    .mobile-nav-toggle {
+        display: block !important;
+        font-size: 26px !important;
+        color: #1871b6 !important;
+        cursor: pointer !important;
+        line-height: 1 !important;
+        margin-right: 8px !important;
+    }
+
+    /* إخفاء القائمة العادية إلا إذا كانت مفعلة بالهاتف */
+    #navbar:not(.navbar-mobile) ul {
+        display: none !important;
+    }
+
+    /* درج قائمة الموبايل عند الفتح */
+    .navbar-mobile {
+        position: fixed !important;
+        top: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        background: rgba(15, 23, 42, 0.75) !important;
+        backdrop-filter: blur(5px) !important;
+        z-index: 1090 !important;
+        overflow-y: auto !important;
+        transition: all 0.3s ease !important;
+    }
+
+    .navbar-mobile ul {
+        display: flex !important;
+        flex-direction: column !important;
+        position: absolute !important;
+        top: 55px !important;
+        right: 15px !important;
+        left: 15px !important;
+        bottom: auto !important;
+        padding: 20px 16px !important;
+        border-radius: 20px !important;
+        background: #ffffff !important;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25) !important;
+        list-style: none !important;
+        gap: 8px !important;
+        max-height: 85vh !important;
+        overflow-y: auto !important;
+    }
+
+    .navbar-mobile a, .navbar-mobile a:focus {
+        padding: 12px 16px !important;
+        font-size: 15px !important;
+        font-weight: 700 !important;
+        color: #1e293b !important;
+        border-radius: 12px !important;
+        background-color: #f8fafc !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+    }
+
+    .navbar-mobile a:hover, .navbar-mobile a.active {
+        background-color: #e0f2fe !important;
+        color: #1871b6 !important;
+    }
+
+    .navbar-mobile .mobile-nav-toggle {
+        position: absolute !important;
+        top: 15px !important;
+        left: 18px !important;
+        right: auto !important;
+        color: #ffffff !important;
+        font-size: 30px !important;
+    }
+
+    /* قسم الهيرو في الموبايل */
+    #hero {
+        min-height: auto !important;
+        padding: 95px 15px 50px 15px !important;
+        text-align: center !important;
+    }
+
+    #hero h1 {
+        font-size: 26px !important;
+        line-height: 1.4 !important;
+        margin-bottom: 12px !important;
+    }
+
+    #hero h2 {
+        font-size: 16px !important;
+        line-height: 1.6 !important;
+        margin-bottom: 22px !important;
+    }
+
+    #hero .btn-get-started, #hero .btn-video-outline {
+        width: 100% !important;
+        justify-content: center !important;
+        margin-bottom: 10px !important;
+        font-size: 14.5px !important;
+        padding: 11px 20px !important;
+    }
+
+    /* بطاقات دليل الخطوات المصور في الموبايل */
+    #view-guide .card {
+        margin-bottom: 15px !important;
+    }
+
+    #view-guide img {
+        max-height: 180px !important;
+    }
+
+    /* مؤشر إتمام الخطوات في الموبايل */
+    .step-pill {
+        flex: 1 1 45% !important;
+        font-size: 11.5px !important;
+        padding: 8px 10px !important;
+        margin-bottom: 6px !important;
+    }
+
+    /* بطاقات إحصائيات لوحة الطالب */
+    #view-dashboard .display-6 {
+        font-size: 26px !important;
+    }
+
+    /* نافذة المدارس المنبثقة على الهواتف */
+    #schoolBookingModal .modal-dialog {
+        margin: 8px !important;
+        max-width: 100% !important;
+    }
+
+    #schoolBookingModal .modal-header {
+        padding: 12px 16px !important;
+    }
+
+    #schoolBookingModal .modal-title {
+        font-size: 15px !important;
+    }
+
+    #schoolFilterButtons {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        padding-bottom: 8px !important;
+        gap: 6px !important;
+    }
+
+    #schoolFilterButtons .btn {
+        white-space: nowrap !important;
+        font-size: 12px !important;
+        padding: 5px 12px !important;
+    }
+
+    /* ويدجت الشات بوت في الهواتف */
+    #bedayaChatbotWidget {
+        bottom: 14px !important;
+        left: 14px !important;
+    }
+
+    #chatbotTriggerBtn {
+        padding: 10px 18px !important;
+        font-size: 13.5px !important;
+    }
+
+    #chatbotWindow {
+        width: calc(100vw - 24px) !important;
+        height: calc(100vh - 85px) !important;
+        bottom: 58px !important;
+        left: 0 !important;
+        right: 0 !important;
+        margin: auto !important;
+        border-radius: 18px !important;
+    }
+
+    .chatbot-msg-bubble {
+        font-size: 13px !important;
+        padding: 10px 13px !important;
+    }
+}
+
+/* شاشات الهواتف الصغيرة جداً (أقل من 576px) */
+@media (max-width: 575.98px) {
+    #hero h1 {
+        font-size: 22px !important;
+    }
+
+    #hero h2 {
+        font-size: 14.5px !important;
+    }
+
+    .breadcrumbs {
+        padding: 25px 0 !important;
+    }
+
+    .breadcrumbs h2 {
+        font-size: 22px !important;
+    }
+
+    .project-info-card {
+        padding: 18px !important;
+    }
+
+    .project-title {
+        font-size: 18px !important;
+    }
+
+    .funding-logos {
+        gap: 15px !important;
+    }
+
+    .funding-logo img {
+        width: 130px !important;
+        height: 130px !important;
+    }
+
+    /* جعل الجداول قابلة للتمرير الأفقي بسلاسة دون تشويه */
+    .table-responsive {
+        border-radius: 12px !important;
+        border: 1px solid #e2e8f0 !important;
+    }
+
+    /* حقول الإدخال مريحة للمس */
+    .form-control, .form-select {
+        font-size: 15px !important;
+        padding: 10px 14px !important;
+    }
+}

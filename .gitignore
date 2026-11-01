@@ -1,0 +1,13 @@
+# Editor directories
+.vscode/
+.idea/
+
+# Backups
+pages_backup/
+*.tmp
+*.bak
+*.log
+
+# OS generated files
+Thumbs.db
+.DS_Store
