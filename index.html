@@ -3325,8 +3325,7 @@
 
                                                     <div class="row mb-3">
                                                         <div class="col-md-6 offset-md-4">
-                                                            <a class="btn btn-link p-0 fw-bold" id="forgotPassLink"
-                                                                href="javascript:void(0);" onclick="openForgotPasswordModal(); return false;">
+                                                            <a class="btn btn-link p-0 fw-bold" id="forgotPassLink" href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#forgotPasswordModal" onclick="openForgotPasswordModal(); return false;">
                                                                 <i class="fas fa-key me-1"></i> نسيت كلمة المرور؟
                                                             </a>
                                                         </div>
@@ -4188,124 +4187,7 @@
 
     <!-- ============================================================== -->
     <!-- 🔑 MODAL: استعادة كلمة المرور عبر البريد أو الهاتف (طلب المستخدم) -->
-    <!-- ============================================================== -->
-    <div class="modal fade" id="forgotPasswordModal" tabindex="-1" aria-labelledby="forgotPasswordModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
-                <!-- Modal Header -->
-                <div class="modal-header bg-primary text-white py-3 px-4 d-flex justify-content-between align-items-center">
-                    <div class="d-flex align-items-center">
-                        <div class="p-2 bg-white bg-opacity-25 rounded-circle me-3">
-                            <i class="fas fa-key fa-lg"></i>
-                        </div>
-                        <div>
-                            <h5 class="modal-title fw-bold mb-0" id="forgotPasswordModalLabel" style="font-size: 17px;">
-                                استعادة كلمة المرور
-                            </h5>
-                            <small class="text-white-50">منصة بداية - كلية التربية جامعة بنها</small>
-                        </div>
-                    </div>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-
-                <!-- Modal Body -->
-                <div class="modal-body p-4 text-end">
-                    <!-- Notice requested by user -->
-                    <div class="alert alert-info border-0 shadow-sm rounded-3 p-3 mb-3 d-flex align-items-center">
-                        <i class="fas fa-info-circle fa-2x text-primary me-3 flex-shrink-0"></i>
-                        <div style="font-size: 13.5px; line-height: 1.6;">
-                            <strong>عزيزي الطالب / المتدرب:</strong><br>
-                            سيتم إرسال لينك وكود لتغيير كلمة السر عبر <strong>البريد الإلكتروني</strong> أو <strong>رقم الهاتف</strong> المسجل لديك في النظام.
-                        </div>
-                    </div>
-
-                    <!-- Request Form -->
-                    <form id="forgotPasswordForm" onsubmit="handleSendResetLink(event); return false;">
-                        <div class="mb-3">
-                            <label class="form-label fw-bold text-dark small">الرقم القومي للطالب <span class="text-danger">*</span></label>
-                            <div class="input-group">
-                                <span class="input-group-text bg-light"><i class="fas fa-id-card text-muted"></i></span>
-                                <input type="text" class="form-control" id="resetNationalId" placeholder="أدخل الرقم القومي الخاص بك (14 رقماً)" required>
-                            </div>
-                        </div>
-
-                        <div class="mb-3">
-                            <label class="form-label fw-bold text-dark small">اختر وسيلة استلام رابط التغيير <span class="text-danger">*</span></label>
-                            <div class="d-flex flex-column gap-2">
-                                <label class="form-check p-3 border rounded-3 bg-light cursor-pointer d-flex align-items-center justify-content-between m-0">
-                                    <div class="d-flex align-items-center">
-                                        <input class="form-check-input ms-2" type="radio" name="resetMethod" id="resetMethodBoth" value="both" checked>
-                                        <div>
-                                            <strong>الإرسال للاثنين معاً (البريد + رسالة SMS)</strong>
-                                            <div class="text-muted small" id="previewResetBothInfo">سيصلك الرابط على البريد ورسالة على الهاتف</div>
-                                        </div>
-                                    </div>
-                                    <span class="badge bg-primary rounded-pill">موصى به</span>
-                                </label>
-
-                                <label class="form-check p-3 border rounded-3 bg-light cursor-pointer d-flex align-items-center justify-content-between m-0">
-                                    <div class="d-flex align-items-center">
-                                        <input class="form-check-input ms-2" type="radio" name="resetMethod" id="resetMethodEmail" value="email">
-                                        <div>
-                                            <strong>عبر البريد الإلكتروني فقط</strong>
-                                            <div class="text-muted small" id="previewResetEmail">name@example.com</div>
-                                        </div>
-                                    </div>
-                                    <i class="fas fa-envelope text-primary fa-lg me-2"></i>
-                                </label>
-
-                                <label class="form-check p-3 border rounded-3 bg-light cursor-pointer d-flex align-items-center justify-content-between m-0">
-                                    <div class="d-flex align-items-center">
-                                        <input class="form-check-input ms-2" type="radio" name="resetMethod" id="resetMethodPhone" value="phone">
-                                        <div>
-                                            <strong>عبر رسالة نصية (SMS) على الهاتف</strong>
-                                            <div class="text-muted small" id="previewResetPhone">010xxxxxxxx</div>
-                                        </div>
-                                    </div>
-                                    <i class="fas fa-mobile-alt text-success fa-lg me-2"></i>
-                                </label>
-                            </div>
-                        </div>
-
-                        <div id="resetFeedbackAlert" class="alert d-none py-2 px-3 rounded-3 small fw-bold mb-3"></div>
-
-                        <button type="submit" id="btnSubmitReset" class="btn btn-primary w-100 py-2 rounded-pill fw-bold shadow-sm">
-                            <i class="fas fa-paper-plane me-2"></i> إرسال رابط تغيير كلمة السر
-                        </button>
-                    </form>
-
-                    <!-- Success Box (Hidden initially) -->
-                    <div id="resetSuccessBox" class="d-none text-center py-2">
-                        <div class="p-3 bg-success bg-opacity-10 text-success rounded-circle d-inline-flex mb-3">
-                            <i class="fas fa-check-circle fa-3x"></i>
-                        </div>
-                        <h5 class="fw-bold text-success mb-2">تم إرسال رابط التغيير بنجاح!</h5>
-                        <p class="text-muted small mb-3" id="resetSuccessMessage">
-                            سيتم إرسال لينك لتغيير كلمة السر عبر البريد الإلكتروني ورقم الهاتف المسجل لديك.
-                        </p>
-
-                        <!-- Quick Direct Password Reset Panel -->
-                        <div class="p-3 rounded-3 border bg-light text-end mb-3">
-                            <h6 class="fw-bold text-dark mb-2 small"><i class="fas fa-lock text-primary me-1"></i> كتابة كلمة المرور الجديدة وتأكيدها:</h6>
-                            <div class="mb-2">
-                                <input type="password" class="form-control form-control-sm" id="directNewPassword" placeholder="كلمة المرور الجديدة (8 خانات على الأقل)">
-                            </div>
-                            <div class="mb-2">
-                                <input type="password" class="form-control form-control-sm" id="directConfirmPassword" placeholder="تأكيد كلمة المرور الجديدة">
-                            </div>
-                            <button type="button" class="btn btn-success btn-sm w-100 rounded-pill fw-bold" onclick="handleDirectPasswordUpdate()">
-                                <i class="fas fa-save me-1"></i> حفظ وتعيين كلمة المرور الجديدة الآن
-                            </button>
-                        </div>
-
-                        <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-4" data-bs-dismiss="modal">
-                            إغلاق والعودة لتسجيل الدخول
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+    
 
     <div class="modal fade" id="schoolBookingModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
@@ -6816,9 +6698,17 @@
             if (phonePreviewEl) phonePreviewEl.innerText = phoneDisplay;
 
             var modalEl = document.getElementById('forgotPasswordModal');
-            if (modalEl && window.bootstrap) {
-                var modal = bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl);
-                modal.show();
+            if (modalEl) {
+                try {
+                    if (window.bootstrap && bootstrap.Modal) {
+                        var modal = bootstrap.Modal.getOrCreateInstance ? bootstrap.Modal.getOrCreateInstance(modalEl) : (bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl));
+                        modal.show();
+                    } else if (window.jQuery && $(modalEl).modal) {
+                        $(modalEl).modal('show');
+                    }
+                } catch(err) {
+                    console.error('Modal show error:', err);
+                }
             }
         }
 
@@ -8437,7 +8327,130 @@
 
     <!-- ========================================================== -->
     <!-- Modal: دليل الاستخدام الإجباري للطالب (سلايد 21)           -->
-    <!-- ========================================================== -->
+    
+    <!-- ============================================================== -->
+    <!-- 🔑 MODAL: استرجاع كلمة المرور عبر البريد أو الهاتف (طلب المستخدم) -->
+    <!-- ============================================================== -->
+    <div class="modal fade" id="forgotPasswordModal" tabindex="-1" aria-labelledby="forgotPasswordModalLabel" aria-hidden="true" style="z-index: 1055;">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+                <!-- Modal Header -->
+                <div class="modal-header bg-primary text-white py-3 px-4 d-flex justify-content-between align-items-center">
+                    <div class="d-flex align-items-center">
+                        <div class="p-2 bg-white bg-opacity-25 rounded-circle me-3">
+                            <i class="fas fa-key fa-lg"></i>
+                        </div>
+                        <div>
+                            <h5 class="modal-title fw-bold mb-0" id="forgotPasswordModalLabel" style="font-size: 17px;">
+                                استعادة كلمة المرور
+                            </h5>
+                            <small class="text-white-50">منصة بداية - كلية التربية جامعة بنها</small>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <!-- Modal Body -->
+                <div class="modal-body p-4 text-end">
+                    <!-- Notice requested by user -->
+                    <div class="alert alert-info border-0 shadow-sm rounded-3 p-3 mb-3 d-flex align-items-center">
+                        <i class="fas fa-info-circle fa-2x text-primary me-3 flex-shrink-0"></i>
+                        <div style="font-size: 13.5px; line-height: 1.6;">
+                            <strong>عزيزي الطالب / المتدرب:</strong><br>
+                            سيتم إرسال لينك لتغيير كلمة السر عبر <strong>البريد الإلكتروني</strong> أو <strong>رقم الهاتف</strong> المسجل لديك في النظام.
+                        </div>
+                    </div>
+
+                    <!-- Request Form -->
+                    <form id="forgotPasswordForm" onsubmit="handleSendResetLink(event); return false;">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-dark small">الرقم القومي للطالب <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light"><i class="fas fa-id-card text-muted"></i></span>
+                                <input type="text" class="form-control" id="resetNationalId" placeholder="أدخل الرقم القومي الخاص بك (14 رقم)" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-dark small">اختر وسيلة استلام رابط التغيير <span class="text-danger">*</span></label>
+                            <div class="d-flex flex-column gap-2">
+                                <label class="form-check p-3 border rounded-3 bg-light cursor-pointer d-flex align-items-center justify-content-between m-0">
+                                    <div class="d-flex align-items-center">
+                                        <input class="form-check-input ms-2" type="radio" name="resetMethod" id="resetMethodBoth" value="both" checked>
+                                        <div>
+                                            <strong>الإرسال للاثنين معاً (البريد + رسالة SMS)</strong>
+                                            <div class="text-muted small" id="previewResetBothInfo">سيصل الرابط على البريد ورسالة على الهاتف</div>
+                                        </div>
+                                    </div>
+                                    <span class="badge bg-primary rounded-pill">موصى به</span>
+                                </label>
+
+                                <label class="form-check p-3 border rounded-3 bg-light cursor-pointer d-flex align-items-center justify-content-between m-0">
+                                    <div class="d-flex align-items-center">
+                                        <input class="form-check-input ms-2" type="radio" name="resetMethod" id="resetMethodEmail" value="email">
+                                        <div>
+                                            <strong>عبر البريد الإلكتروني فقط</strong>
+                                            <div class="text-muted small" id="previewResetEmail">name@example.com</div>
+                                        </div>
+                                    </div>
+                                    <i class="fas fa-envelope text-primary fa-lg me-2"></i>
+                                </label>
+
+                                <label class="form-check p-3 border rounded-3 bg-light cursor-pointer d-flex align-items-center justify-content-between m-0">
+                                    <div class="d-flex align-items-center">
+                                        <input class="form-check-input ms-2" type="radio" name="resetMethod" id="resetMethodPhone" value="phone">
+                                        <div>
+                                            <strong>عبر رسالة نصية (SMS) على الهاتف</strong>
+                                            <div class="text-muted small" id="previewResetPhone">010xxxxxxxx</div>
+                                        </div>
+                                    </div>
+                                    <i class="fas fa-mobile-alt text-success fa-lg me-2"></i>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div id="resetFeedbackAlert" class="alert d-none py-2 px-3 rounded-3 small fw-bold mb-3"></div>
+
+                        <button type="submit" id="btnSubmitReset" class="btn btn-primary w-100 py-2 rounded-pill fw-bold shadow-sm">
+                            <i class="fas fa-paper-plane me-2"></i> إرسال رابط تغيير كلمة السر
+                        </button>
+                    </form>
+
+                    <!-- Success Box (Hidden initially) -->
+                    <div id="resetSuccessBox" class="d-none text-center py-2">
+                        <div class="p-3 bg-success bg-opacity-10 text-success rounded-circle d-inline-flex mb-3">
+                            <i class="fas fa-check-circle fa-3x"></i>
+                        </div>
+                        <h5 class="fw-bold text-success mb-2">تم إرسال رابط التغيير بنجاح!</h5>
+                        <p class="text-muted small mb-3" id="resetSuccessMessage">
+                            سيتم إرسال لينك لتغيير كلمة السر عبر البريد الإلكتروني ورقم الهاتف المسجل لديك.
+                        </p>
+
+                        <!-- Quick Direct Password Reset Panel -->
+                        <div class="p-3 rounded-3 border bg-light text-end mb-3">
+                            <h6 class="fw-bold text-dark mb-2 small"><i class="fas fa-lock text-primary me-1"></i> كتابة كلمة المرور الجديدة وتعيينها فوراً:</h6>
+                            <div class="mb-2">
+                                <input type="password" class="form-control form-control-sm" id="directNewPassword" placeholder="كلمة المرور الجديدة (8 خانات على الأقل)">
+                            </div>
+                            <div class="mb-2">
+                                <input type="password" class="form-control form-control-sm" id="directConfirmPassword" placeholder="تأكيد كلمة المرور الجديدة">
+                            </div>
+                            <button type="button" class="btn btn-success btn-sm w-100 rounded-pill fw-bold" onclick="handleDirectPasswordUpdate()">
+                                <i class="fas fa-save me-1"></i> حفظ وتعيين كلمة المرور الجديدة الآن
+                            </button>
+                        </div>
+
+                        <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-4" data-bs-dismiss="modal">
+                            إغلاق والعودة لتسجيل الدخول
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+<!-- ========================================================== -->
     <div class="modal fade" id="mandatoryGuideModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
         aria-labelledby="mandatoryGuideLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-lg">
