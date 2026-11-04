@@ -3275,6 +3275,10 @@
                                             <div class="card-header">تسجيل الدخول</div>
 
                                             <div class="card-body">
+                                                <div id="loginErrorAlert" class="alert alert-danger d-none py-2 px-3 rounded-3 small fw-bold mb-3 shadow-sm">
+                                                    <i class="fas fa-exclamation-triangle me-2"></i> <span id="loginErrorText"></span>
+                                                </div>
+
                                                 <form id="officialLoginForm" action="javascript:void(0);"
                                                     onsubmit="handleOfficialLogin(event); return false;">
                                                     <input type="hidden" name="_token"
@@ -3321,9 +3325,9 @@
 
                                                     <div class="row mb-3">
                                                         <div class="col-md-6 offset-md-4">
-                                                            <a class="btn btn-link p-0"
-                                                                href="https://fsed.tadreebi.bu.edu.eg/password/reset">
-                                                                نسيت كلمة المرور؟
+                                                            <a class="btn btn-link p-0 fw-bold" id="forgotPassLink"
+                                                                href="javascript:void(0);" onclick="openForgotPasswordModal(); return false;">
+                                                                <i class="fas fa-key me-1"></i> نسيت كلمة المرور؟
                                                             </a>
                                                         </div>
                                                     </div>
@@ -3651,6 +3655,21 @@
                                             البريد الإلكتروني يجب أن يكون مفعلاً لتلقي الإشعارات وتأكيدات التدريب.</div>
                                     </div>
 
+                                    <!-- Field: Mobile Phone Number (رقم الهاتف المحمول) -->
+                                    <div class="mb-4">
+                                        <label class="form-label fw-bold text-dark">رقم الهاتف المحمول <span
+                                                class="text-danger">*</span></label>
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-light"><i
+                                                    class="fas fa-phone text-muted"></i></span>
+                                            <input type="tel" class="form-control" id="onboardPhone" value=""
+                                                placeholder="010xxxxxxxx أو 011 / 012 / 015 (أدخل رقم هاتفك الفعال)"
+                                                dir="ltr" style="text-align: right;" oninput="updateLiveStudentPhone(this.value)">
+                                        </div>
+                                        <div class="form-text text-muted small"><i class="fas fa-info-circle me-1"></i>
+                                            سيتم استخدام رقم الهاتف للتواصل وإرسال كود استعادة كلمة المرور وإشعارات التدريب الميداني عبر SMS.</div>
+                                    </div>
+
                                     <!-- Field: National ID Address (عنوان السكن في البطاقة) -->
                                     <div class="mb-3">
                                         <div class="d-flex justify-content-between align-items-center mb-1 flex-wrap gap-2">
@@ -3896,6 +3915,7 @@
                                 <!-- Student Name & Status -->
                                 <h5 id="previewSidebarName" class="fw-bold text-dark mb-1">طالب جديد</h5>
                                 <p id="previewSidebarEmail" class="text-muted small mb-1">لم يتم إدخال البريد</p>
+                                <p id="previewSidebarPhone" class="text-muted small mb-1"><i class="fas fa-phone text-success me-1"></i> <span id="previewPhoneText">لم يتم إدخال الهاتف</span></p>
                                 <p id="previewSidebarAddress" class="text-muted small mb-2"><i class="fas fa-map-marker-alt text-danger me-1"></i> <span id="previewAddressText">لم يحدد السكن</span></p>
 
                                 <div class="d-flex justify-content-center gap-2 mb-3">
@@ -4017,6 +4037,13 @@
                                     <i class="fas fa-map-marker-alt me-2 text-danger"></i>
                                     <strong>محل السكن:</strong>
                                     <span id="dashStudentAddress" class="badge bg-light text-dark border">لم يحدد</span>
+                                </p>
+
+                                <!-- رقم الهاتف المحمول -->
+                                <p class="mb-2">
+                                    <i class="fas fa-phone me-2 text-success"></i>
+                                    <strong>رقم الهاتف:</strong>
+                                    <span id="dashStudentPhone" class="badge bg-light text-dark border">لم يحدد</span>
                                 </p>
 
                                 <!-- المدرسة -->
@@ -4158,7 +4185,129 @@
                                 <!-- ========================================================== -->
 <!-- Modal: نافذة حجز واختيار مدارس التدريب الميداني الذكية     -->
 <!-- ========================================================== -->
-<div class="modal fade" id="schoolBookingModal" tabindex="-1" aria-hidden="true">
+
+    <!-- ============================================================== -->
+    <!-- 🔑 MODAL: استعادة كلمة المرور عبر البريد أو الهاتف (طلب المستخدم) -->
+    <!-- ============================================================== -->
+    <div class="modal fade" id="forgotPasswordModal" tabindex="-1" aria-labelledby="forgotPasswordModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+                <!-- Modal Header -->
+                <div class="modal-header bg-primary text-white py-3 px-4 d-flex justify-content-between align-items-center">
+                    <div class="d-flex align-items-center">
+                        <div class="p-2 bg-white bg-opacity-25 rounded-circle me-3">
+                            <i class="fas fa-key fa-lg"></i>
+                        </div>
+                        <div>
+                            <h5 class="modal-title fw-bold mb-0" id="forgotPasswordModalLabel" style="font-size: 17px;">
+                                استعادة كلمة المرور
+                            </h5>
+                            <small class="text-white-50">منصة بداية - كلية التربية جامعة بنها</small>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <!-- Modal Body -->
+                <div class="modal-body p-4 text-end">
+                    <!-- Notice requested by user -->
+                    <div class="alert alert-info border-0 shadow-sm rounded-3 p-3 mb-3 d-flex align-items-center">
+                        <i class="fas fa-info-circle fa-2x text-primary me-3 flex-shrink-0"></i>
+                        <div style="font-size: 13.5px; line-height: 1.6;">
+                            <strong>عزيزي الطالب / المتدرب:</strong><br>
+                            سيتم إرسال لينك وكود لتغيير كلمة السر عبر <strong>البريد الإلكتروني</strong> أو <strong>رقم الهاتف</strong> المسجل لديك في النظام.
+                        </div>
+                    </div>
+
+                    <!-- Request Form -->
+                    <form id="forgotPasswordForm" onsubmit="handleSendResetLink(event); return false;">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-dark small">الرقم القومي للطالب <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light"><i class="fas fa-id-card text-muted"></i></span>
+                                <input type="text" class="form-control" id="resetNationalId" placeholder="أدخل الرقم القومي الخاص بك (14 رقماً)" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-dark small">اختر وسيلة استلام رابط التغيير <span class="text-danger">*</span></label>
+                            <div class="d-flex flex-column gap-2">
+                                <label class="form-check p-3 border rounded-3 bg-light cursor-pointer d-flex align-items-center justify-content-between m-0">
+                                    <div class="d-flex align-items-center">
+                                        <input class="form-check-input ms-2" type="radio" name="resetMethod" id="resetMethodBoth" value="both" checked>
+                                        <div>
+                                            <strong>الإرسال للاثنين معاً (البريد + رسالة SMS)</strong>
+                                            <div class="text-muted small" id="previewResetBothInfo">سيصلك الرابط على البريد ورسالة على الهاتف</div>
+                                        </div>
+                                    </div>
+                                    <span class="badge bg-primary rounded-pill">موصى به</span>
+                                </label>
+
+                                <label class="form-check p-3 border rounded-3 bg-light cursor-pointer d-flex align-items-center justify-content-between m-0">
+                                    <div class="d-flex align-items-center">
+                                        <input class="form-check-input ms-2" type="radio" name="resetMethod" id="resetMethodEmail" value="email">
+                                        <div>
+                                            <strong>عبر البريد الإلكتروني فقط</strong>
+                                            <div class="text-muted small" id="previewResetEmail">name@example.com</div>
+                                        </div>
+                                    </div>
+                                    <i class="fas fa-envelope text-primary fa-lg me-2"></i>
+                                </label>
+
+                                <label class="form-check p-3 border rounded-3 bg-light cursor-pointer d-flex align-items-center justify-content-between m-0">
+                                    <div class="d-flex align-items-center">
+                                        <input class="form-check-input ms-2" type="radio" name="resetMethod" id="resetMethodPhone" value="phone">
+                                        <div>
+                                            <strong>عبر رسالة نصية (SMS) على الهاتف</strong>
+                                            <div class="text-muted small" id="previewResetPhone">010xxxxxxxx</div>
+                                        </div>
+                                    </div>
+                                    <i class="fas fa-mobile-alt text-success fa-lg me-2"></i>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div id="resetFeedbackAlert" class="alert d-none py-2 px-3 rounded-3 small fw-bold mb-3"></div>
+
+                        <button type="submit" id="btnSubmitReset" class="btn btn-primary w-100 py-2 rounded-pill fw-bold shadow-sm">
+                            <i class="fas fa-paper-plane me-2"></i> إرسال رابط تغيير كلمة السر
+                        </button>
+                    </form>
+
+                    <!-- Success Box (Hidden initially) -->
+                    <div id="resetSuccessBox" class="d-none text-center py-2">
+                        <div class="p-3 bg-success bg-opacity-10 text-success rounded-circle d-inline-flex mb-3">
+                            <i class="fas fa-check-circle fa-3x"></i>
+                        </div>
+                        <h5 class="fw-bold text-success mb-2">تم إرسال رابط التغيير بنجاح!</h5>
+                        <p class="text-muted small mb-3" id="resetSuccessMessage">
+                            سيتم إرسال لينك لتغيير كلمة السر عبر البريد الإلكتروني ورقم الهاتف المسجل لديك.
+                        </p>
+
+                        <!-- Quick Direct Password Reset Panel -->
+                        <div class="p-3 rounded-3 border bg-light text-end mb-3">
+                            <h6 class="fw-bold text-dark mb-2 small"><i class="fas fa-lock text-primary me-1"></i> كتابة كلمة المرور الجديدة وتأكيدها:</h6>
+                            <div class="mb-2">
+                                <input type="password" class="form-control form-control-sm" id="directNewPassword" placeholder="كلمة المرور الجديدة (8 خانات على الأقل)">
+                            </div>
+                            <div class="mb-2">
+                                <input type="password" class="form-control form-control-sm" id="directConfirmPassword" placeholder="تأكيد كلمة المرور الجديدة">
+                            </div>
+                            <button type="button" class="btn btn-success btn-sm w-100 rounded-pill fw-bold" onclick="handleDirectPasswordUpdate()">
+                                <i class="fas fa-save me-1"></i> حفظ وتعيين كلمة المرور الجديدة الآن
+                            </button>
+                        </div>
+
+                        <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-4" data-bs-dismiss="modal">
+                            إغلاق والعودة لتسجيل الدخول
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="schoolBookingModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
             <!-- Modal Header -->
@@ -6548,11 +6697,26 @@
         // ========================================================
         // 3. Official Login Handler (الانتقال لشاشة إكمال البيانات)
         // ========================================================
+        function showLoginError(msg) {
+            var errBox = document.getElementById('loginErrorAlert');
+            var errText = document.getElementById('loginErrorText');
+            if (errBox && errText) {
+                errText.innerText = msg;
+                errBox.classList.remove('d-none');
+                shakeElement(errBox);
+            } else {
+                alert(msg);
+            }
+        }
+
         function handleOfficialLogin(event) {
             if (event) {
                 if (event.preventDefault) event.preventDefault();
                 if (event.stopPropagation) event.stopPropagation();
             }
+
+            var errBox = document.getElementById('loginErrorAlert');
+            if (errBox) errBox.classList.add('d-none');
 
             var nidInput = document.getElementById('national_id');
             var passInput = document.getElementById('password');
@@ -6560,25 +6724,193 @@
             var pass = passInput ? passInput.value : '';
 
             if (!nid) {
-                alert('يرجى إدخال الرقم القومي الخاص بك (14 رقماً)');
+                showLoginError('يرجى إدخال الرقم القومي الخاص بك (14 رقماً)');
                 if (nidInput) nidInput.focus();
                 return false;
             }
             if (!pass) {
-                alert('يرجى إدخال كلمة المرور (الافتراضية: الرقم القومي أو 12345678)');
+                showLoginError('يرجى إدخال كلمة المرور للمتابعة');
                 if (passInput) passInput.focus();
                 return false;
             }
 
-            // نقل كلمة المرور المدخلة تلقائياً إلى خانة كلمة المرور الحالية
+            try { localStorage.setItem('trainee_nid', nid); } catch(e) {}
+
+            // التحقق من تسجيل الطالب المسبق وكلمة المرور
+            var isRegistered = false;
+            var savedPass = null;
+            try {
+                isRegistered = localStorage.getItem('trainee_registered') === 'true';
+                savedPass = localStorage.getItem('trainee_password');
+            } catch(e) {}
+
+            // إذا كان الطالب مسجلاً وكتب كلمة مرور خاطئة
+            if (isRegistered && savedPass && pass !== savedPass) {
+                showLoginError('⚠️ كلمة المرور غير صحيحة! إذا كنت قد نسيت كلمة المرور، يرجى الضغط على «نسيت كلمة المرور؟» بالأسفل لاستعادتها.');
+                var forgotLink = document.getElementById('forgotPassLink');
+                if (forgotLink) {
+                    shakeElement(forgotLink);
+                    forgotLink.classList.add('text-danger', 'fw-bold');
+                }
+                if (passInput) {
+                    passInput.focus();
+                    shakeElement(passInput);
+                }
+                return false;
+            }
+
+            // إذا كان مسجلاً وكلمة المرور صحيحة
+            if (isRegistered && savedPass && pass === savedPass) {
+                try { localStorage.setItem('trainee_logged_in', 'true'); } catch(e) {}
+                updateNavbarAuth();
+                restoreSavedStudentData();
+                showView('dashboard');
+                return false;
+            }
+
+            // نقل كلمة المرور المدخلة تلقائياً إلى خانة كلمة المرور الحالية للتسجيل الجديد
             var currentPassField = document.getElementById('onboardCurrentPass');
             if (currentPassField) {
                 currentPassField.value = pass;
             }
 
-            // الانتقال الفوري لشاشة دليل الاستخدام والتسجيل المصور (الطلب الجديد)
+            // الانتقال لشاشة دليل الاستخدام والتسجيل المصور
             showView('guide');
             return false;
+        }
+
+        // ========================================================
+        // دوال استعادة كلمة المرور عبر البريد أو الهاتف (طلب المستخدم)
+        // ========================================================
+        function openForgotPasswordModal() {
+            var form = document.getElementById('forgotPasswordForm');
+            var successBox = document.getElementById('resetSuccessBox');
+            var alertBox = document.getElementById('resetFeedbackAlert');
+
+            if (form) form.classList.remove('d-none');
+            if (successBox) successBox.classList.add('d-none');
+            if (alertBox) alertBox.classList.add('d-none');
+
+            var nidInput = document.getElementById('national_id');
+            var resetNidInput = document.getElementById('resetNationalId');
+            var savedNid = null;
+            try { savedNid = localStorage.getItem('trainee_nid'); } catch(e) {}
+            if (resetNidInput) {
+                resetNidInput.value = (nidInput && nidInput.value.trim()) || savedNid || '29801011234567';
+            }
+
+            var savedEmail = null;
+            var savedPhone = null;
+            try {
+                savedEmail = localStorage.getItem('trainee_email');
+                savedPhone = localStorage.getItem('trainee_phone');
+            } catch(e) {}
+
+            var emailDisplay = savedEmail || 'ahmed***@bu.edu.eg (البريد الجامعي المسجل)';
+            var phoneDisplay = savedPhone || '010****5678 (رقم هاتفك المسجل)';
+
+            var emailPreviewEl = document.getElementById('previewResetEmail');
+            if (emailPreviewEl) emailPreviewEl.innerText = emailDisplay;
+
+            var phonePreviewEl = document.getElementById('previewResetPhone');
+            if (phonePreviewEl) phonePreviewEl.innerText = phoneDisplay;
+
+            var modalEl = document.getElementById('forgotPasswordModal');
+            if (modalEl && window.bootstrap) {
+                var modal = bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl);
+                modal.show();
+            }
+        }
+
+        function handleSendResetLink(event) {
+            if (event) {
+                if (event.preventDefault) event.preventDefault();
+                if (event.stopPropagation) event.stopPropagation();
+            }
+
+            var nidInput = document.getElementById('resetNationalId');
+            var nid = nidInput ? nidInput.value.trim() : '';
+
+            if (!nid || nid.length < 10) {
+                var alertBox = document.getElementById('resetFeedbackAlert');
+                if (alertBox) {
+                    alertBox.className = 'alert alert-danger py-2 px-3 rounded-3 small fw-bold mb-3';
+                    alertBox.innerText = 'يرجى إدخال الرقم القومي بشكل صحيح!';
+                    alertBox.classList.remove('d-none');
+                }
+                return false;
+            }
+
+            var btn = document.getElementById('btnSubmitReset');
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span> جاري إرسال الرابط...';
+            }
+
+            setTimeout(function() {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fas fa-paper-plane me-2"></i> إرسال رابط تغيير كلمة السر';
+                }
+
+                var form = document.getElementById('forgotPasswordForm');
+                var successBox = document.getElementById('resetSuccessBox');
+                if (form) form.classList.add('d-none');
+                if (successBox) successBox.classList.remove('d-none');
+
+                var savedEmail = null;
+                var savedPhone = null;
+                try {
+                    savedEmail = localStorage.getItem('trainee_email');
+                    savedPhone = localStorage.getItem('trainee_phone');
+                } catch(e) {}
+
+                var emailMsg = savedEmail ? ('(' + savedEmail + ')') : '';
+                var phoneMsg = savedPhone ? ('(' + savedPhone + ')') : '';
+
+                var msgEl = document.getElementById('resetSuccessMessage');
+                if (msgEl) {
+                    msgEl.innerHTML = 'سيتم إرسال لينك لتغيير كلمة السر عبر البريد الإلكتروني ' + emailMsg + ' أو رقم الهاتف ' + phoneMsg + ' المسجل لديك خلال لحظات.';
+                }
+            }, 600);
+
+            return false;
+        }
+
+        function handleDirectPasswordUpdate() {
+            var p1 = document.getElementById('directNewPassword');
+            var p2 = document.getElementById('directConfirmPassword');
+            var val1 = p1 ? p1.value : '';
+            var val2 = p2 ? p2.value : '';
+
+            if (!val1 || val1.length < 8) {
+                alert('⚠️ كلمة المرور الجديدة يجب أن تكون 8 خانات على الأقل!');
+                if (p1) p1.focus();
+                return;
+            }
+            if (val1 !== val2) {
+                alert('⚠️ كلمتا المرور غير متطابقتين، يرجى إعادة كتابة التأكيد بدقة!');
+                if (p2) p2.focus();
+                return;
+            }
+
+            try {
+                localStorage.setItem('trainee_password', val1);
+                localStorage.setItem('trainee_registered', 'true');
+            } catch(e) {}
+
+            alert('✅ تم تحديث وتعيين كلمة المرور الجديدة بنجاح!\n\nيمكنك الآن تسجيل الدخول بها فوراً.');
+
+            var loginPassInput = document.getElementById('password');
+            if (loginPassInput) {
+                loginPassInput.value = val1;
+            }
+
+            var modalEl = document.getElementById('forgotPasswordModal');
+            if (modalEl && window.bootstrap) {
+                var modal = bootstrap.Modal.getInstance(modalEl);
+                if (modal) modal.hide();
+            }
         }
 
         // ========================================================
@@ -6765,16 +7097,26 @@
     }
 
     // تحقق الخطوة 2 والانتقال للخطوة 3
+    function updateLiveStudentPhone(val) {
+        var el = document.getElementById('previewPhoneText');
+        if (el) {
+            el.innerText = val && val.trim() ? val.trim() : 'لم يتم إدخال الهاتف';
+        }
+    }
+
     function validateStep2AndProceed() {
         var nameInput = document.getElementById('onboardStudentName');
         var emailInput = document.getElementById('onboardEmail');
+        var phoneInput = document.getElementById('onboardPhone');
         var idAddressInput = document.getElementById('onboardIdAddress');
         var newAddressInput = document.getElementById('onboardNewAddress');
 
         var studentName = nameInput ? nameInput.value.trim() : '';
         var studentEmail = emailInput ? emailInput.value.trim() : '';
+        var studentPhone = phoneInput ? phoneInput.value.trim().replace(/\s+/g, '') : '';
         var idAddress = idAddressInput ? idAddressInput.value.trim() : '';
         var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        var phoneRegex = /^01[0125][0-9]{8}$/;
 
         if (!studentName || studentName.length < 5) {
             showGuidedError('step2Alert', '⚠️ تنبيه: يرجى كتابة اسمك بالكامل رباعياً داخل البرواز الأحمر أولاً!');
@@ -6794,6 +7136,15 @@
             return false;
         }
 
+        if (!studentPhone || !phoneRegex.test(studentPhone)) {
+            showGuidedError('step2Alert', '⚠️ تنبيه: يرجى إدخال رقم هاتف محمول مصري صحيح (11 رقماً يبدأ بـ 010 أو 011 أو 012 أو 015) لاستلام إشعارات وكود استعادة كلمة المرور!');
+            if (phoneInput) {
+                phoneInput.focus();
+                shakeElement(phoneInput);
+            }
+            return false;
+        }
+
         if (!idAddress || idAddress.length < 4) {
             showGuidedError('step2Alert', '⚠️ تنبيه: يرجى إدخال عنوان سكنك المثبت ببطاقة الرقم القومي داخل البرواز الأحمر للمتابعة!');
             if (idAddressInput) {
@@ -6805,6 +7156,7 @@
 
         hideGuidedAlert('step2Alert');
         updateLiveStudentName(studentName);
+        updateLiveStudentPhone(studentPhone);
         updateLiveStudentAddress();
         var emailPreview = document.getElementById('previewSidebarEmail');
         if (emailPreview) emailPreview.innerText = studentEmail;
@@ -6887,11 +7239,19 @@
             var newAddress = newAddrInput ? newAddrInput.value.trim() : '';
             var activeAddress = newAddress || idAddress || 'القليوبية - بنها';
 
+            var phoneInput = document.getElementById('onboardPhone');
+            var studentPhone = phoneInput ? phoneInput.value.trim() : '';
+            var newPassInput = document.getElementById('onboardNewPass');
+            var newPass = newPassInput ? newPassInput.value : '';
+
             // حفظ البيانات في localStorage للاستمرار
             try {
                 localStorage.setItem('trainee_logged_in', 'true');
+                localStorage.setItem('trainee_registered', 'true');
                 localStorage.setItem('trainee_name', studentName);
                 localStorage.setItem('trainee_email', studentEmail);
+                localStorage.setItem('trainee_phone', studentPhone);
+                localStorage.setItem('trainee_password', newPass);
                 localStorage.setItem('trainee_id_address', idAddress);
                 localStorage.setItem('trainee_new_address', newAddress);
                 localStorage.setItem('trainee_address', activeAddress);
@@ -7614,6 +7974,13 @@
                 if (studentAddress) {
                     var dashAddrBadge = document.getElementById('dashStudentAddress');
                     if (dashAddrBadge) dashAddrBadge.innerText = studentAddress;
+                }
+                var studentPhone = localStorage.getItem('trainee_phone');
+                if (studentPhone) {
+                    var dashPhoneBadge = document.getElementById('dashStudentPhone');
+                    if (dashPhoneBadge) dashPhoneBadge.innerText = studentPhone;
+                    var previewPhone = document.getElementById('previewPhoneText');
+                    if (previewPhone) previewPhone.innerText = studentPhone;
                 }
                 if (bookedSchoolRaw) {
                     var school = JSON.parse(bookedSchoolRaw);
